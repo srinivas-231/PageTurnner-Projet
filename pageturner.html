@@ -5,39 +5,41 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PageTurner || Online BookStore </title>
 
+    <link rel="stylesheet" href="pageturner.css">
 </head>
+
 <body>
     <header class="site-header">
         <a href="pageturner.html" class="brand" aria-label="PageTurner Home">
-            <span class="Brand mark">P</span>
-            <span>page Turner</span>
+            <span class="brand-mark">P</span>
+            <span>PageTurner</span>
         </a>
 
         <nav class="main-nav" aria-label="Main navigation">
-            <a href="pageturner.html" class="active"></a>
+            <a href="pageturner.html" class="active">Home</a>
             <a href="#books">Books</a>
             <a href="#about">About</a>
         </nav>
-        <a href="class.html" class="cart-link" aria-label="Shopping cart">
-            cart <span id="cart-count" class="cart-count">0</span>
+        <a href="#cart-summary" class="cart-link" aria-label="Shopping cart">
+            Cart <span id="cart-count" class="cart-count">0</span>
         </a>
 
 
     </header>
     <main>
-        <section class=" hero">
-            <div class ="hero-content">
+        <section class="hero">
+            <div class="hero-content">
                 <p class="eyebrow"> YOUR NEXT CHAPTER STARTS HERE</p>
                 <h1>Find a Book. <br><span>Find a New World.</span></h1>
                 <p class="hero-copy">
-                    Explore Stories, Discovers New ideas, And Find Your Next Favourite Read.
+                    Explore stories, discover new ideas, and find your next favourite read.
                 </p>
-                <a href="#books" class="primary-button">Browse Books <span aria-hidden="true"></span></a>
+                <a href="#books" class="primary-button">Browse Books <span aria-hidden="true">→</span></a>
             </div>
-            <div class="hero-art"aria-label="books illustratiobn" role="img">
+            <div class="hero-art" aria-label="books illustration" role="img">
                 <div class="sun"></div>
-                <div class="book-stack book one"><span>THE ART OF <BR> THINKING </BR></span></div>
-                <div class="book-stack book two"><span>SMALL <br>WONDERS</span></div>
+                <div class="book-stack book-one"><span>THE ART OF <br> THINKING</span></div>
+                <div class="book-stack book-two"><span>SMALL <br>WONDERS</span></div>
                 <div class="book-stack book-three"><span>BEYOND<br>THE PAGE</span></div>
                 <div class="plant"><i></i><i></i><i></i><b></b></div>
             </div>
@@ -49,16 +51,31 @@
                     <h2>Books worth your time</h2>
                     <p class="section-copy">A hand-picked collection to get you started.</p>
                 </div>
-                <label class="search-copy">
-                    <span class=" search-icon" aria-hidden="true">⌕</span>
+                <label class="search-box">
+                    <span class="search-icon" aria-hidden="true">⌕</span>
                     <input id="book-search" type="search" placeholder="search by title or author..." aria-label="search books">
                 </label>
             </div>
+            <details class="manage-books">
+                <summary>Manage books · Add a new book</summary>
+                <form id="book-form" class="book-form">
+                    <label>Book title<input name="title" required maxlength="100"></label>
+                    <label>Author<input name="author" required maxlength="100"></label>
+                    <label>Category<input name="category" required maxlength="50"></label>
+                    <label>Price (₹)<input name="price" type="number" min="0" max="1000000" step="0.01" required></label>
+                    <button class="primary-button" type="submit">Add book +</button>
+                </form>
+                <p id="book-status" role="status"></p>
+            </details>
             <div id="book-grid" class="book-grid" aria-live="polite"></div>
             <p id="empty-message" class="empty-message" hidden>No books match your search. Try another title or author.</p>
         </section>
 
-        <section class="about-section"id="about">
+        <section class="catalog-section" id="cart-summary">
+            <h2>Shopping cart</h2>
+            <div id="cart-items" aria-live="polite"></div>
+        </section>
+        <section class="about-section" id="about">
             <div class="about-icon" aria-hidden="true">✦</div>
             <div>
                 <p class="eyebrow">A LITTLE ABOUT US</p>
@@ -68,12 +85,13 @@
         </section>
     </main>
     <footer class="site-footer">
-        <a class="bramd footer-brand"href="pageturner.html"><span class="brand-mark">P</span><span>PageTurner</span></a>
+        <a class="brand footer-brand" href="pageturner.html"><span class="brand-mark">P</span><span>PageTurner</span></a>
         <p>Read More..Discover More..</p>
         <p>© <span id="year"></span>PageTurner .Project</p>
     </footer>
 
 
     
+    <script src="pageturner.js"></script>
 </body>
 </html>
